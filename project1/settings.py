@@ -14,6 +14,11 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 import os
+import certifi
+import pymysql
+
+pymysql.install_as_MySQLdb()
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -80,11 +85,16 @@ WSGI_APPLICATION = 'project1.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'bike_rental2',
-        'USER':'root',
+        'NAME': 'torq_rental_db',
+        'USER': '3mCyD3X3YHyUQyp.root',
         'PASSWORD': os.environ.get('DB_PASSWORD'),
-        'HOST':'localhost',
-        'PORT':'3307'
+        'HOST': 'gateway01.ap-southeast-1.prod.aws.tidbcloud.com',
+        'PORT': '4000',
+        'OPTIONS': {
+    'ssl': {
+        'ca': str(BASE_DIR / 'isrgrootx1.pem'),
+    },
+},
         
     }
 }
