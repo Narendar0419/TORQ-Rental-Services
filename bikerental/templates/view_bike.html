@@ -1,0 +1,293 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TORQ Rental Dashboard</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+
+            /* Background Image */
+            background-image:
+                linear-gradient(
+                    rgba(0,0,0,0.45),
+                    rgba(0,0,0,0.55)
+                ),
+                url("{% static 'image3.jpg' %}");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            padding: 40px 20px;
+        }
+
+        /* Main Dashboard */
+
+        .dashboard {
+            width: 100%;
+            max-width: 1150px;
+            margin: auto;
+
+            background: rgba(255,255,255,0.95);
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow: 0px 10px 35px rgba(0,0,0,0.3);
+        }
+
+        /* Heading Section */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #202b38;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: #888;
+            margin-top: 7px;
+            font-size: 14px;
+        }
+
+        /* Add Bike Button */
+
+        .add-btn {
+            background: #f47721;
+            color: white;
+
+            padding: 13px 20px;
+
+            text-decoration: none;
+            border-radius: 7px;
+
+            font-weight: bold;
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #d95e0e;
+        }
+
+        /* Table */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            background: #202b38;
+            color: white;
+
+            padding: 15px 12px;
+
+            font-size: 13px;
+            text-align: center;
+        }
+
+        td {
+            padding: 14px 12px;
+
+            text-align: center;
+
+            color: #333;
+            font-size: 14px;
+
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover td {
+            background: #fff4eb;
+        }
+
+        /* Delete Button */
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+
+            border: none;
+            padding: 9px 13px;
+
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        /* Edit Button */
+
+        .edit-btn {
+            background: #2563eb;
+            color: white;
+
+            border: none;
+            padding: 9px 16px;
+
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .edit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Empty Records */
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 15px 10px;
+            }
+
+            .dashboard {
+                padding: 20px 12px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Dashboard Heading -->
+
+        <div class="header">
+
+            <div>
+                <h1>TORQ RENTAL</h1>
+                <p class="subtitle">Bike Rental Management Dashboard</p>
+            </div>
+
+            <!-- ADD BIKE BUTTON SPACE -->
+            <a href="{% url 'add_bike' %}" class="add-btn">
+                + ADD NEW BIKE
+            </a>
+
+        </div>
+
+
+        <!-- Bike Details Table -->
+
+        <div class="table-container">
+
+            <table>
+
+                <tr>
+                    <th>BRAND</th>
+                    <th>BIKE NAME</th>
+                    <th>BIKE NUM</th>
+                    <th>MODEL</th>
+                    <th>RENT PER DAY</th>
+                    <th>DELETE</th>
+                    <th>EDIT</th>
+                </tr>
+
+                {% for b in bike_records %}
+
+                <tr>
+
+                    <td>{{ b.brand }}</td>
+
+                    <td>{{ b.bike_name }}</td>
+
+                    <td>{{ b.bike_num }}</td>
+
+                    <td>{{ b.model }}</td>
+
+                    <td>₹ {{ b.rent_per_day }}</td>
+
+                    <td>
+                        <a href="{% url 'delete_bike' b.id %}">
+                            <button class="delete-btn">
+                                DELETE
+                            </button>
+                        </a>
+                    </td>
+
+                    <td>
+                        <a href="{% url 'edit_bike' b.id %}">
+                            <button class="edit-btn">
+                                EDIT
+                            </button>
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="empty">
+                        No Bikes Available
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

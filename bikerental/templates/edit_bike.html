@@ -1,0 +1,226 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TORQ - Edit Bike</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+
+            background-image:
+                linear-gradient(
+                    rgba(0,0,0,0.4),
+                    rgba(0,0,0,0.5)
+                ),
+                url("{% static 'image2.jpg' %}");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+        }
+
+        /* Form Box */
+
+        .form-box {
+            background: rgba(255,255,255,0.95);
+
+            width: 100%;
+            max-width: 430px;
+
+            padding: 30px 35px;
+
+            border-radius: 15px;
+
+            box-shadow: 0px 10px 35px rgba(0,0,0,0.3);
+        }
+
+        /* Heading */
+
+        h1 {
+            text-align: center;
+            color: #202b38;
+
+            font-size: 27px;
+            letter-spacing: 2px;
+
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+
+            font-size: 14px;
+
+            margin-bottom: 25px;
+        }
+
+        /* Labels */
+
+        label {
+            display: block;
+
+            color: #333;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            margin-bottom: 6px;
+        }
+
+        /* Input Fields */
+
+        input[type="text"],
+        input[type="number"] {
+
+            width: 100%;
+
+            padding: 11px;
+
+            margin-bottom: 15px;
+
+            border: 1px solid #ccc;
+            border-radius: 6px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            background: #fff;
+        }
+
+        input:focus {
+            border-color: #f47721;
+
+            box-shadow: 0 0 5px rgba(244,119,33,0.3);
+        }
+
+        /* Update Button */
+          input[name="text3"],input[text="text2"],input["text1"]{
+            text-transform: uppercase;
+        }
+
+
+
+        input[type="submit"] {
+
+            width: 100%;
+
+            padding: 13px;
+
+            background: #f47721;
+
+            color: white;
+
+            border: none;
+            border-radius: 7px;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #d95e0e;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 450px) {
+
+            .form-box {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="form-box">
+
+        <h1>TORQ RENTAL</h1>
+
+        <p class="subtitle">UPDATE BIKE INFORMATION</p>
+
+        <form action="{% url 'edit_bike_process' bike_records.id %}" method="POST">
+
+            {% csrf_token %}
+
+            <label>Brand</label>
+
+            <input type="text"
+                   name="text1"
+                   required
+                   value="{{ bike_records.brand }}">
+
+            <label>Bike Name</label>
+
+            <input type="text"
+                   name="text2"
+                   required
+                   value="{{ bike_records.bike_name }}">
+
+            <label>Bike Number</label>
+
+            <input type="text"
+                   name="text3"
+                   required
+                   value="{{ bike_records.bike_num }}">
+
+            <label>Bike Model</label>
+
+            <input type="number"
+                   name="text4"
+                   required
+                   value="{{ bike_records.model }}">
+
+            <label>Rent Per Day (₹)</label>
+
+            <input type="number"
+                   name="text5"
+                   required
+                   value="{{ bike_records.rent_per_day }}">
+
+            <input type="submit" value="UPDATE BIKE">
+
+        </form>
+
+    </div>
+
+</body>
+</html>
